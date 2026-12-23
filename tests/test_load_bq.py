@@ -73,3 +73,18 @@ def test_renew_expiry_only_touches_tables_that_expire():
     load_bq.renew_expiry(bq)
     assert updated == [(tables["a"], ["expires"])]
     assert tables["a"].expires > pd.Timestamp.now(tz="UTC") + pd.Timedelta(days=58)
+
+
+def test_renew_expiry_survives_a_parallel_load():
+    from types import SimpleNamespace
+
+    from google.api_core.exceptions import PreconditionFailed
+
+    def update_table(table, fields):
+        raise PreconditionFailed("etag changed")
+
+    load_bq.renew_expiry(SimpleNamespace(
+        list_tables=lambda dataset: [SimpleNamespace(reference="a")],
+        get_table=lambda ref: SimpleNamespace(expires=NOW),
+        update_table=update_table,
+    ))

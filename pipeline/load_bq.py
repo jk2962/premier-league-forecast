@@ -87,13 +87,17 @@ def lock_commit(path):
 
 
 def client():
+    from google.api_core.exceptions import NotFound
     from google.cloud import bigquery
 
     project = os.environ.get("GCP_PROJECT")
     if not project:
         raise SystemExit("GCP_PROJECT is not set")
     bq = bigquery.Client(project=project, location=os.environ.get("BQ_LOCATION", "US"))
-    bq.create_dataset(DATASET, exists_ok=True)
+    try:
+        bq.get_dataset(DATASET)  # the GitHub mirror may write here but not create datasets
+    except NotFound:
+        bq.create_dataset(DATASET, exists_ok=True)
     return bq
 
 
@@ -122,11 +126,16 @@ def renew_expiry(bq):
     created, however often it is loaded. With billing on there is no expiry
     and this does nothing.
     """
+    from google.api_core.exceptions import PreconditionFailed
+
     for item in bq.list_tables(DATASET):
         table = bq.get_table(item.reference)
         if table.expires:
             table.expires = pd.Timestamp.now(tz="UTC") + SANDBOX_LIFETIME
-            bq.update_table(table, ["expires"])
+            try:
+                bq.update_table(table, ["expires"])
+            except PreconditionFailed:
+                pass  # a parallel load just changed this table; that load renews it
 
 
 def load_results(bq, codes):
