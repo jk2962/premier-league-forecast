@@ -15,7 +15,7 @@
       "likelyScore": {
         "home": 1,
         "away": 0,
-        "probability": 0.10923591347376793
+        "probability": 0.109235913474
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -52,7 +52,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.11920832385498349
+        "probability": 0.119208323855
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -89,7 +89,7 @@
       "likelyScore": {
         "home": 1,
         "away": 0,
-        "probability": 0.1318904674997184
+        "probability": 0.1318904675
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -126,7 +126,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.11811862282300221
+        "probability": 0.118118622823
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -163,7 +163,7 @@
       "likelyScore": {
         "home": 2,
         "away": 1,
-        "probability": 0.09839430157930061
+        "probability": 0.098394301579
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -200,7 +200,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.1197334747274537
+        "probability": 0.119733474727
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -237,7 +237,7 @@
       "likelyScore": {
         "home": 0,
         "away": 1,
-        "probability": 0.12205553110872451
+        "probability": 0.122055531109
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -274,7 +274,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.12910330357513194
+        "probability": 0.129103303575
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -311,7 +311,7 @@
       "likelyScore": {
         "home": 2,
         "away": 1,
-        "probability": 0.0949252095641699
+        "probability": 0.094925209564
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",
@@ -348,7 +348,7 @@
       "likelyScore": {
         "home": 1,
         "away": 1,
-        "probability": 0.1284936822258604
+        "probability": 0.128493682226
       },
       "analysis": null,
       "lockedAt": "2026-11-20T11:49:50Z",

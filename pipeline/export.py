@@ -43,7 +43,7 @@ def likely_score(exp_home_goals, exp_away_goals):
     grid = np.outer(poisson.pmf(goals, exp_home_goals), poisson.pmf(goals, exp_away_goals))
     grid = grid / grid.sum()
     home, away = np.unravel_index(grid.argmax(), grid.shape)
-    return {"home": int(home), "away": int(away), "probability": float(grid[home, away])}
+    return {"home": int(home), "away": int(away), "probability": round(float(grid[home, away]), 12)}  # the last digits differ between machines
 
 
 def parse_analysis(text, fixtures):
@@ -235,6 +235,29 @@ def check(matches_by_round, snapshots):
             raise ValueError(f"Round {matchday} table: position probabilities do not sum to 1 by team and by position")
 
 
+def scoreboard(matches_by_round):
+    """Markdown table of mean RPS per round and overall, for the README."""
+    lines = ["| Round | Fulltime | Market | Naive |", "|---|---:|---:|---:|"]
+    everything = []
+    keys = ["rpsModel", "rpsBookmaker", "rpsNaive"]
+    row = lambda label, scores: f"| {label} | " + " | ".join(f"{np.mean([s[k] for s in scores]):.3f}" for k in keys) + " |"
+    for matchday, matches in sorted(matches_by_round.items()):
+        scores = [m["scores"] for m in matches if m["scores"]]
+        everything += scores
+        if scores:
+            lines.append(row(matchday, scores))
+    if everything:
+        lines.insert(2, row(f"**All {len(everything)} matches**", everything))
+    return "\n".join(lines)
+
+
+def update_readme(text, table):
+    """Replace what is between the scoreboard markers; raises if they are missing."""
+    start, end = "<!-- scoreboard:start -->", "<!-- scoreboard:end -->"
+    head, rest = text.split(start)
+    return f"{head}{start}\n{table}\n{end}{rest.split(end)[1]}"
+
+
 def export(out_dir=OUT_DIR):
     season = ingest.season_label(ingest.CURRENT_SEASON)
     season_dir = FORECASTS_DIR / season
@@ -305,6 +328,10 @@ def export(out_dir=OUT_DIR):
         write(f"mw-{matchday}/matches.json", matches)
     for matchday, snapshot in snapshots.items():
         write(f"mw-{matchday}/snapshot.json", snapshot)
+
+    if out_dir == OUT_DIR:
+        readme = ingest.REPO / "README.md"
+        readme.write_text(update_readme(readme.read_text(), scoreboard(matches_by_round)))
 
     print(f"\n== Exported {season} to {out_dir} ==")
     for week in matchweeks:

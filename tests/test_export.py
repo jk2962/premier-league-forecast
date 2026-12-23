@@ -126,3 +126,13 @@ def test_fill_results_fills_blanks_only_and_leaves_scores_blank():
     match = export.build_matches(filled.iloc[[0]], CODES, {})[0]
     assert match["result"] == {"home": 3, "away": 0}
     assert match["market"] is None and match["scores"] is None
+
+
+def test_scoreboard_goes_between_the_readme_markers():
+    scores = {"rpsModel": 0.1, "rpsBookmaker": 0.2, "rpsNaive": 0.3}
+    table = export.scoreboard({2: [{"scores": None}], 1: [{"scores": scores}, {"scores": None}]})
+    assert table.splitlines()[2:] == ["| **All 1 matches** | 0.100 | 0.200 | 0.300 |", "| 1 | 0.100 | 0.200 | 0.300 |"]
+    text = "a\n<!-- scoreboard:start -->\nold\n<!-- scoreboard:end -->\nb"
+    once = export.update_readme(text, table)
+    assert "old" not in once and once.startswith("a\n") and once.endswith("\nb")
+    assert export.update_readme(once, table) == once

@@ -40,7 +40,7 @@ jobs:
       - name: Export the site data
         run: |
           $RUN pipeline.export
-          git add web/data
+          git add web/data README.md
           git diff --cached --quiet || git commit -m "web: export scores and forecasts through $(date -u +%Y-%m-%d)"
 
       - name: Push
