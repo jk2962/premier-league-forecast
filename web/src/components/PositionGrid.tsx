@@ -22,7 +22,7 @@ export function PositionGrid({ rows }: { rows: PredictedRow[] }) {
       role="region"
       aria-label="Finishing position probabilities"
       tabIndex={0}
-      className="overflow-x-auto border border-rule bg-surface lg:overflow-visible"
+      className="overflow-x-auto bg-surface lg:overflow-visible"
     >
       <table className="w-full min-w-[60rem] border-separate border-spacing-0 text-xs lg:min-w-0 lg:table-fixed">
         <thead>

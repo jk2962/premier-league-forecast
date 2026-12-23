@@ -9,16 +9,7 @@ export default function MatchesPage({ params }: PageProps<"/mw/[n]/matches">) {
     <MatchweekPage
       params={params}
       tab="matches"
-      render={(matchweek, matchweeks) => {
-        const week = matchweeks.find((m) => m.matchweek === matchweek);
-        return (
-          <MatchesView
-            matchweek={matchweek}
-            weekLockedAt={week?.matchesLockedAt ?? null}
-            retrospective={week?.retrospective ?? false}
-          />
-        );
-      }}
+      render={(matchweek) => <MatchesView matchweek={matchweek} />}
     />
   );
 }

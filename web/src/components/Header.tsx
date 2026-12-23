@@ -4,76 +4,66 @@ import { usingMocks } from "@/lib/api";
 export type Tab = "snapshot" | "matches";
 
 // Shared page width and side gutters, for the header and every <main>.
-export const SHELL = "mx-auto w-full max-w-[1100px] px-4 sm:px-6";
+export const SHELL = "mx-auto w-full max-w-[1120px] px-4 sm:px-6";
 
 const TABS: { tab: Tab; label: string; suffix: string }[] = [
-  { tab: "snapshot", label: "Snapshot", suffix: "" },
   { tab: "matches", label: "Matches", suffix: "/matches" },
+  { tab: "snapshot", label: "Season table", suffix: "" },
 ];
 
-function Arrow({ href, label, children }: { href: string | null; label: string; children: string }) {
-  const box = "grid size-11 place-items-center text-lg";
-  if (!href) {
-    return (
-      <span aria-disabled="true" aria-label={label} className={`${box} text-outline`}>
-        {children}
-      </span>
-    );
-  }
-  return (
-    <Link href={href} aria-label={label} className={`${box} hover:bg-page`}>
-      {children}
-    </Link>
-  );
-}
-
-// Site title, plus the matchweek switcher and tabs when a matchweek is given.
+// Site title, plus the page tabs and the strip of matchweeks when one is given.
 // `matchweeks` is every matchweek number that can be switched to.
 export function Header({ current, tab, matchweeks = [] }: { current?: number; tab?: Tab; matchweeks?: number[] }) {
   const suffix = TABS.find((t) => t.tab === tab)?.suffix ?? "";
-  const link = (n: number | undefined) => (n === undefined ? null : `/mw/${n}${suffix}`);
-  const sorted = [...matchweeks].sort((a, b) => a - b);
 
   return (
-    <header className="border-b border-rule bg-surface">
-      {usingMocks() && (
-        <p className="bg-ink py-1 text-center text-xs font-semibold tracking-widest text-surface">MOCK DATA</p>
-      )}
-      <div className={`${SHELL} grid grid-cols-[1fr_auto] items-center gap-x-4 lg:grid-cols-[1fr_auto_1fr]`}>
-        <Link href="/" className="flex items-baseline gap-2 justify-self-start py-3">
-          <span className="text-xl font-bold tracking-tight">Fulltime</span>
-          <span className="hidden text-sm text-muted sm:inline">Premier League forecasts</span>
+    <header className="bg-ink text-surface">
+      {usingMocks() && <p className="bg-flood py-1 text-center text-xs font-semibold text-ink">Mock data</p>}
+      <div className={`${SHELL} flex items-center justify-between gap-4 py-3`}>
+        <Link href="/" className="wide text-xl focus-visible:outline-flood">
+          Fulltime
         </Link>
-
-        {current !== undefined && (
-          <>
-            <nav aria-label="Matchweek" className="flex items-center">
-              <Arrow href={link(sorted.findLast((n) => n < current))} label="Previous matchweek">
-                ←
-              </Arrow>
-              <span className="min-w-16 text-center font-semibold">MW {current}</span>
-              <Arrow href={link(sorted.find((n) => n > current))} label="Next matchweek">
-                →
-              </Arrow>
-            </nav>
-
-            <nav aria-label="Page" className="col-span-2 flex gap-6 lg:col-span-1 lg:justify-self-end">
-              {TABS.map((t) => (
-                <Link
-                  key={t.tab}
-                  href={`/mw/${current}${t.suffix}`}
-                  aria-current={t.tab === tab ? "page" : undefined}
-                  className={`flex h-11 items-center border-b-2 font-medium ${
-                    t.tab === tab ? "border-ink" : "border-transparent text-muted hover:text-ink"
-                  }`}
-                >
-                  {t.label}
-                </Link>
-              ))}
-            </nav>
-          </>
-        )}
+        <Link href="/how-it-works" className="py-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-flood">
+          How it works
+        </Link>
       </div>
+
+      {current !== undefined && (
+        <div className={`${SHELL} flex flex-col gap-3 pb-4 lg:flex-row-reverse lg:items-center lg:justify-between`}>
+          <nav aria-label="Page" className="flex gap-6">
+            {TABS.map((t) => (
+              <Link
+                key={t.tab}
+                href={`/mw/${current}${t.suffix}`}
+                aria-current={t.tab === tab ? "page" : undefined}
+                className={`flex h-11 items-center border-b-4 font-semibold focus-visible:outline-flood ${
+                  t.tab === tab ? "border-flood" : "border-transparent hover:border-muted"
+                }`}
+              >
+                {t.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Matchweek">
+            <ol className="flex flex-wrap gap-1">
+              {matchweeks.map((n) => (
+                <li key={n}>
+                  <Link
+                    href={`/mw/${n}${suffix}`}
+                    aria-label={`Matchweek ${n}`}
+                    aria-current={n === current ? "true" : undefined}
+                    className={`grid size-9 place-items-center text-sm font-semibold focus-visible:outline-flood ${
+                      n === current ? "bg-flood text-ink" : "hover:bg-muted"
+                    }`}
+                  >
+                    {n}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

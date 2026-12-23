@@ -10,8 +10,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Fulltime · Premier League forecasts",
-  description: "Premier League match forecasts, locked before kickoff and scored against the betting market.",
+  title: "Fulltime: Premier League forecasts",
+  description: "Premier League forecasts for every match and the whole season, scored against the bookmakers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

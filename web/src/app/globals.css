@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
-/* Grayscale only. The default palette is removed so that no saturated
-   utility exists: the only saturated colors on the site are club colors,
-   set inline by TeamChip. */
+/* A winter-afternoon palette: navy ink on cold grey-blue. The default palette
+   is removed, so the only other saturated colors on the site are club colors,
+   set inline. Floodlight yellow marks "you are here" and nothing else. */
 @theme {
   --color-*: initial;
-  --color-page: #f5f5f5;
+  --color-page: #e8eef3;
   --color-surface: #ffffff;
-  --color-ink: #141414;
-  --color-muted: #5f5f5f;
-  --color-rule: #d9d9d9;
-  --color-outline: #bdbdbd;
+  --color-ink: #10243e;
+  --color-muted: #4c5f76;
+  --color-rule: #c7d3de;
+  --color-outline: #9fb0c0;
+  --color-flood: #ffd83d;
   --color-transparent: transparent;
 }
 
@@ -29,7 +30,16 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Shirt lettering: the wide end of Archivo's width axis. */
+.wide {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }

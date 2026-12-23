@@ -3,7 +3,7 @@ import { TeamChip } from "@/components/TeamChip";
 import { TEAMS, chipColor, getTeam, luminance } from "@/config/teams";
 
 // The two backgrounds a chip can sit on: the page and a surface.
-const BACKGROUNDS = ["#F5F5F5", "#FFFFFF"];
+const BACKGROUNDS = ["#E8EEF3", "#FFFFFF"];
 
 function Swatch({ label, hex }: { label: string; hex: string }) {
   return (

@@ -1,29 +1,22 @@
 import { getSnapshot } from "@/lib/api";
-import { ukDateTime } from "@/lib/format";
+import { ukDate } from "@/lib/format";
 import { ErrorNote } from "./ErrorNote";
 import { ForecastTable } from "./ForecastTable";
 import { PositionGrid } from "./PositionGrid";
 
-// The Snapshot page body: where the model expects each club to finish, next
+// The season-table page body: where the model expects each club to finish, next
 // to where it stands now, and how the forecast moved since last week.
-export async function SnapshotView({
-  matchweek,
-  hasPrevious,
-  retrospective,
-}: {
-  matchweek: number;
-  hasPrevious: boolean;
-  retrospective: boolean;
-}) {
+export async function SnapshotView({ matchweek, hasPrevious }: { matchweek: number; hasPrevious: boolean }) {
   const [current, earlier] = await Promise.all([
     getSnapshot(matchweek),
     hasPrevious ? getSnapshot(matchweek - 1) : null,
   ]);
+  const title = <h1 className="wide text-3xl sm:text-4xl">Season forecast before matchweek {matchweek}</h1>;
 
   if (!current.ok) {
     return (
       <>
-        <h1 className="text-3xl font-bold">Season forecast</h1>
+        {title}
         <div className="mt-6">
           <ErrorNote message={current.error} />
         </div>
@@ -40,34 +33,13 @@ export async function SnapshotView({
 
   return (
     <>
-      <h1 className="text-3xl font-bold">Season forecast</h1>
-      {retrospective ? (
-        <p className="mt-3 max-w-prose border-l-4 border-ink pl-3">
-          <span className="font-semibold">Retrospective — not locked.</span> Simulated afterwards by the current model,
-          fitted only on matches before MW{matchweek}&apos;s first kickoff.
-          {/* Only the early weeks lack data on promoted clubs. */}
-          {matchweek <= 5 &&
-            " Newly promoted clubs with little or no Premier League data get very wide strength ranges, which inflates their title and top-four chances."}
-        </p>
-      ) : (
-        <p className="mt-1 text-muted">
-          Locked before MW{matchweek} · <time dateTime={snapshot.lockedAt}>{ukDateTime(snapshot.lockedAt)}</time> · model{" "}
-          {snapshot.modelVersion.slice(0, 7)}
-        </p>
-      )}
-      {!previous && (
-        <p className="mt-1 text-sm text-muted">
-          {hasPrevious
-            ? `The MW${matchweek - 1} forecast could not be loaded, so changes since then are not shown.`
-            : retrospective
-              ? matchweek === 1
-                ? "First week — no previous week to compare."
-                : `Not compared with MW${matchweek - 1}, whose table was locked before kickoff.`
-              : "First locked forecast — no previous week to compare."}
-        </p>
-      )}
+      {title}
+      <p className="mt-2 max-w-prose text-muted">
+        The rest of the season played out 10,000 times, using matches up to {ukDate(snapshot.dataThrough)}.
+        {hasPrevious && !previous && ` The matchweek ${matchweek - 1} forecast could not be loaded, so changes are not shown.`}
+      </p>
 
-      <div className="mt-6">
+      <div className="mt-6 bg-surface px-2 py-3 sm:px-5">
         <ForecastTable matchweek={matchweek} rows={rows} actual={actual} previous={previous} />
       </div>
 
