@@ -20,8 +20,8 @@ import pandas as pd
 from pipeline import ingest
 
 DATASET = "raw"
+ALL_SEASONS = ingest.COMPLETED_SEASONS + [ingest.CURRENT_SEASON]
 RESULTS_COLS = ingest.REQUIRED_RAW_COLS + [c for _, cols in ingest.ODDS_SOURCES for c in cols]
-SANDBOX_LIFETIME = pd.Timedelta(days=59)  # the sandbox allows at most 60
 FORECAST_GLOBS = ["round-*.csv", "retro-round-*.csv"]
 
 
@@ -119,36 +119,19 @@ def _table_exists(bq, table):
         return False
 
 
-def renew_expiry(bq):
-    """Push back the expiry of every raw table that has one.
-
-    The BigQuery sandbox (no billing) deletes a table 60 days after it was
-    created, however often it is loaded. With billing on there is no expiry
-    and this does nothing.
-    """
-    from google.api_core.exceptions import PreconditionFailed
-
-    for item in bq.list_tables(DATASET):
-        table = bq.get_table(item.reference)
-        if table.expires:
-            table.expires = pd.Timestamp.now(tz="UTC") + SANDBOX_LIFETIME
-            try:
-                bq.update_table(table, ["expires"])
-            except PreconditionFailed:
-                pass  # a parallel load just changed this table; that load renews it
-
-
 def load_results(bq, codes):
+    # The BigQuery sandbox (no billing) deletes every table 60 days after its
+    # creation. The other raw tables reload in full; this one must be told to.
+    if not _table_exists(bq, "results"):
+        codes = ALL_SEASONS
     loaded_at = pd.Timestamp.now(tz="UTC")
     for code in codes:
         raw = pd.read_csv(ingest.download_season(code), encoding="utf-8-sig")
         df = results_frame(raw, code, loaded_at)
-        # One partition per season, overwritten by a load job (not DML, so it
-        # also works in the BigQuery sandbox). Rerunning a season replaces it.
-        if _table_exists(bq, "results"):
-            _load(bq, df, f"results${df['season_start'].iloc[0]}", "WRITE_TRUNCATE")
-        else:
-            _load(bq, df, "results", "WRITE_APPEND", range_partitioning=_season_partitions())
+        # One partition per season, created or overwritten by a load job (not DML,
+        # so it also works in the sandbox). Rerunning a season replaces it.
+        _load(bq, df, f"results${df['season_start'].iloc[0]}", "WRITE_TRUNCATE",
+              range_partitioning=_season_partitions())
 
 
 def _season_partitions():
@@ -189,14 +172,13 @@ def main(argv):
         raise SystemExit(__doc__)
     bq = client()
     if argv[0] == "results":
-        load_results(bq, argv[1:] or ingest.COMPLETED_SEASONS + [ingest.CURRENT_SEASON])
+        load_results(bq, argv[1:] or ALL_SEASONS)
     elif argv[0] == "fixtures":
         load_fixtures(bq)
     elif argv[0] == "teams":
         load_teams(bq)
     else:
         load_forecasts(bq)
-    renew_expiry(bq)
 
 
 if __name__ == "__main__":

@@ -60,31 +60,18 @@ def test_airflow_season_list_matches_ingest():
     assert common.SEASONS == ingest.COMPLETED_SEASONS + [ingest.CURRENT_SEASON]
 
 
-def test_renew_expiry_only_touches_tables_that_expire():
-    from types import SimpleNamespace
+def test_missing_results_table_reloads_every_season(monkeypatch, tmp_path):
+    csv = tmp_path / "season.csv"
+    pd.DataFrame({c: ["x"] for c in ingest.REQUIRED_RAW_COLS}).to_csv(csv, index=False)
+    monkeypatch.setattr(ingest, "download_season", lambda code: csv)
+    loaded = []
+    monkeypatch.setattr(load_bq, "_load", lambda bq, df, table, disposition, **config: loaded.append((table, disposition)))
 
-    tables = {"a": SimpleNamespace(expires=NOW), "b": SimpleNamespace(expires=None)}
-    updated = []
-    bq = SimpleNamespace(
-        list_tables=lambda dataset: [SimpleNamespace(reference=name) for name in tables],
-        get_table=tables.__getitem__,
-        update_table=lambda table, fields: updated.append((table, fields)),
-    )
-    load_bq.renew_expiry(bq)
-    assert updated == [(tables["a"], ["expires"])]
-    assert tables["a"].expires > pd.Timestamp.now(tz="UTC") + pd.Timedelta(days=58)
+    monkeypatch.setattr(load_bq, "_table_exists", lambda bq, table: True)
+    load_bq.load_results(None, ["2627"])
+    assert loaded == [("results$2026", "WRITE_TRUNCATE")]
 
-
-def test_renew_expiry_survives_a_parallel_load():
-    from types import SimpleNamespace
-
-    from google.api_core.exceptions import PreconditionFailed
-
-    def update_table(table, fields):
-        raise PreconditionFailed("etag changed")
-
-    load_bq.renew_expiry(SimpleNamespace(
-        list_tables=lambda dataset: [SimpleNamespace(reference="a")],
-        get_table=lambda ref: SimpleNamespace(expires=NOW),
-        update_table=update_table,
-    ))
+    loaded.clear()
+    monkeypatch.setattr(load_bq, "_table_exists", lambda bq, table: False)
+    load_bq.load_results(None, ["2627"])
+    assert loaded == [(f"results${year}", "WRITE_TRUNCATE") for year in range(2020, 2027)]
