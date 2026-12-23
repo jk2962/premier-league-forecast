@@ -289,7 +289,13 @@ Tasks retry three times with growing delays, except the alarm. Failures go to Sl
 | Piece | Status (23 December 2026) |
 |---|---|
 | Lock, score, export, deploy | Running automatically |
-| BigQuery mirror in GitHub Actions | Skipped: the `GCP_PROJECT` repository variable is not set |
-| Airflow and dbt | Run on your own machine when you start them |
+| BigQuery mirror in GitHub Actions | Running automatically after each lock check |
+| Airflow and dbt | Hourly on the owner's machine, while Docker is running |
 
-To switch on the mirror, set the repository variables `GCP_PROJECT`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT` and, if the data is not in `US`, `BQ_LOCATION`. It loads forecasts only; results, fixtures and dbt still run through Airflow.
+**Mirror access.** GitHub signs in with Workload Identity Federation, so no key is stored. Only the `main` branch of this repository can use the `forecast-mirror` service account, which can run jobs and write to the `raw` dataset. The settings are the repository variables `GCP_PROJECT`, `GCP_WIF_PROVIDER`, `GCP_SERVICE_ACCOUNT` and `BQ_LOCATION`. The step may fail without failing the lock, so a green run does not prove that the mirror worked: read its log.
+
+**Table expiry.** The project uses the free BigQuery sandbox, which deletes each table 60 days after its creation. Nothing is lost: the next run rebuilds `raw` from the CSVs, the API and git, and dbt recreates its tables on every build.
+
+**Lock commits.** `raw.forecasts` rows loaded before the move to this repository carry the old repository's commit ids. `docs/commit-map.csv` translates them.
+
+**Start or stop Airflow.** Run `astro dev start` or `astro dev stop` in `orchestration/`, then open http://localhost:8080. Airflow uses the code in your local checkout, so run `git pull` to pick up changes.
