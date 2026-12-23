@@ -75,6 +75,8 @@ Each round also gets a simulated final table (10,000 seasons):
 
 ## ⚙️ How it works
 
+The short version. The full algorithm, workflow and ETL are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
 ```mermaid
 flowchart LR
     A[football-data.co.uk<br/>results + closing odds] --> I[ingest + validate]
