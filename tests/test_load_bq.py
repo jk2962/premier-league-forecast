@@ -58,3 +58,18 @@ def test_airflow_season_list_matches_ingest():
     common = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(common)
     assert common.SEASONS == ingest.COMPLETED_SEASONS + [ingest.CURRENT_SEASON]
+
+
+def test_renew_expiry_only_touches_tables_that_expire():
+    from types import SimpleNamespace
+
+    tables = {"a": SimpleNamespace(expires=NOW), "b": SimpleNamespace(expires=None)}
+    updated = []
+    bq = SimpleNamespace(
+        list_tables=lambda dataset: [SimpleNamespace(reference=name) for name in tables],
+        get_table=tables.__getitem__,
+        update_table=lambda table, fields: updated.append((table, fields)),
+    )
+    load_bq.renew_expiry(bq)
+    assert updated == [(tables["a"], ["expires"])]
+    assert tables["a"].expires > pd.Timestamp.now(tz="UTC") + pd.Timedelta(days=58)

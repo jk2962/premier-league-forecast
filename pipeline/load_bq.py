@@ -21,6 +21,7 @@ from pipeline import ingest
 
 DATASET = "raw"
 RESULTS_COLS = ingest.REQUIRED_RAW_COLS + [c for _, cols in ingest.ODDS_SOURCES for c in cols]
+SANDBOX_LIFETIME = pd.Timedelta(days=59)  # the sandbox allows at most 60
 FORECAST_GLOBS = ["round-*.csv", "retro-round-*.csv"]
 
 
@@ -114,6 +115,20 @@ def _table_exists(bq, table):
         return False
 
 
+def renew_expiry(bq):
+    """Push back the expiry of every raw table that has one.
+
+    The BigQuery sandbox (no billing) deletes a table 60 days after it was
+    created, however often it is loaded. With billing on there is no expiry
+    and this does nothing.
+    """
+    for item in bq.list_tables(DATASET):
+        table = bq.get_table(item.reference)
+        if table.expires:
+            table.expires = pd.Timestamp.now(tz="UTC") + SANDBOX_LIFETIME
+            bq.update_table(table, ["expires"])
+
+
 def load_results(bq, codes):
     loaded_at = pd.Timestamp.now(tz="UTC")
     for code in codes:
@@ -172,6 +187,7 @@ def main(argv):
         load_teams(bq)
     else:
         load_forecasts(bq)
+    renew_expiry(bq)
 
 
 if __name__ == "__main__":

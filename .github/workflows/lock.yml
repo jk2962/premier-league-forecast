@@ -25,6 +25,8 @@ jobs:
       RUN: docker run --rm -v ${{ github.workspace }}:/app -e CI -e FOOTBALL_DATA_API_KEY -e GCP_PROJECT -e BQ_LOCATION -e GOOGLE_APPLICATION_CREDENTIALS fulltime
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the BigQuery mirror looks up the commit that added each lock
       - run: docker build -t fulltime .
 
       - name: Lock the next round if it is due
