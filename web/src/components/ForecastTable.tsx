@@ -44,7 +44,7 @@ export function ForecastTable({
   actual: Map<TeamCode, ActualRow>;
   previous: Map<TeamCode, number> | null;
 }) {
-  const standings = `Table after MW${matchweek - 1}`;
+  const standings = matchweek === 1 ? "Season not started" : `Table after MW${matchweek - 1}`;
   return (
     <table className="w-full border-collapse">
       <thead>

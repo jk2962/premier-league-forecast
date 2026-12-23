@@ -26,7 +26,8 @@ export async function SnapshotView({ matchweek, hasPrevious }: { matchweek: numb
 
   const snapshot = current.data;
   const rows = [...snapshot.predictedTable].sort((a, b) => a.predictedPosition - b.predictedPosition);
-  const actual = new Map(snapshot.actualTable.map((row) => [row.teamCode, row]));
+  // Before anyone has played, the standings are only alphabetical: show dashes.
+  const actual = new Map(snapshot.actualTable.filter((row) => row.played > 0).map((row) => [row.teamCode, row]));
   const previous = earlier?.ok
     ? new Map(earlier.data.predictedTable.map((row) => [row.teamCode, row.predictedPosition]))
     : null;
