@@ -48,7 +48,7 @@ def test_forecasts_frame_has_one_schema_for_whole_and_retro_locks():
 
 def test_lock_commit_finds_the_adding_commit():
     sha = load_bq.lock_commit(ingest.REPO / "forecasts" / "2026-27" / "round-11.csv")
-    assert sha.startswith("1933fca")
+    assert sha.startswith("78e780e")
 
 
 def test_airflow_season_list_matches_ingest():
