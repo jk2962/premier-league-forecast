@@ -128,11 +128,11 @@ def before(**delta):
 @pytest.mark.parametrize(
     "now, results_are_in, due",
     [
-        (before(hours=30, seconds=1), True, False),  # window not open yet
-        (before(hours=30), True, True),
-        (before(hours=30), False, False),  # in the window, waiting for results
-        (before(hours=6), False, False),  # "under 6h" excludes 6h itself
-        (before(hours=6) + pd.Timedelta(seconds=1), False, True),
+        (before(hours=44, seconds=1), True, False),  # window not open yet
+        (before(hours=44), True, True),
+        (before(hours=44), False, False),  # in the window, waiting for results
+        (before(hours=16), False, False),  # "under 16h" excludes 16h itself
+        (before(hours=16) + pd.Timedelta(seconds=1), False, True),
         (before(hours=1), False, True),
         (before(minutes=59, seconds=59), True, False),  # the scheduled window has closed
         (KICKOFF, True, False),
@@ -144,15 +144,15 @@ def test_lock_due_boundaries(now, results_are_in, due):
 
 
 def test_lock_due_with_a_47_75h_gap_between_rounds():
-    # Monday 20:00 to Wednesday 19:45: the window opens 17.75h after the
+    # Monday 20:00 to Wednesday 19:45: the window opens 3.75h after the
     # previous round's last kickoff, when its result may not be in the data.
     last_kickoff = pd.Timestamp("2026-10-19T20:00:00Z")
     kickoff = last_kickoff + pd.Timedelta(hours=47.75)
-    opens = kickoff - pd.Timedelta(hours=30)
-    assert opens - last_kickoff == pd.Timedelta(hours=17.75)
+    opens = kickoff - pd.Timedelta(hours=44)
+    assert opens - last_kickoff == pd.Timedelta(hours=3.75)
     assert not lock_due(kickoff, opens, False)
     assert lock_due(kickoff, opens, True)  # locks on the first run that has the result
-    assert lock_due(kickoff, kickoff - pd.Timedelta(hours=5, minutes=59), False)
+    assert lock_due(kickoff, kickoff - pd.Timedelta(hours=15, minutes=59), False)
 
 
 def test_results_in_counts_every_match_that_has_kicked_off():

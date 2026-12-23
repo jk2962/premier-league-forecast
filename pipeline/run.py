@@ -26,8 +26,10 @@ BOOK_COLS = ["book_home", "book_draw", "book_away"]
 RESCHEDULE_TOLERANCE = pd.Timedelta(days=1)
 
 # When the scheduled job locks, as time left before the first kickoff.
-LOCK_OPENS = pd.Timedelta(hours=30)  # never earlier than this
-LOCK_FALLBACK = pd.Timedelta(hours=6)  # from here on, stop waiting for results
+# GitHub runs the hourly schedule about every 8h, with gaps of up to 26.5h seen
+# (Nov-Dec 2026). The window is wide enough that one long gap cannot miss a round.
+LOCK_OPENS = pd.Timedelta(hours=44)  # never earlier than this
+LOCK_FALLBACK = pd.Timedelta(hours=16)  # from here on, stop waiting for results
 LOCK_CLOSES = pd.Timedelta(hours=1)  # the scheduled job does not lock later than this
 # Nothing locks later than this, by hand or scheduled: the file still has to
 # be committed and pushed before kickoff.

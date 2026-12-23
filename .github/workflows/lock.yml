@@ -2,7 +2,8 @@ name: lock
 
 on:
   schedule:
-    - cron: "17 * * * *" # hourly, off the top of the hour, when scheduled runs are delayed most
+    # Twice an hour because GitHub drops most scheduled runs; see LOCK_OPENS in pipeline/run.py.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
