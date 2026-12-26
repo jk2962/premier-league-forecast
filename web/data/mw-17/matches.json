@@ -195,7 +195,10 @@
       "lockedAt": "2026-12-24T17:48:04Z",
       "lockReason": null
     },
-    "result": null,
+    "result": {
+      "home": 1,
+      "away": 2
+    },
     "market": null,
     "scores": null
   },
