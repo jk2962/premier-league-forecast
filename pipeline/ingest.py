@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 REPO = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO / "data" / "raw"
@@ -60,6 +62,19 @@ def canonical_names(names, source_col):
     return names.map(mapping)
 
 
+def http_get(url, **kwargs):
+    """GET with retries, raising on a final error.
+
+    The waits (0, 20, 40, 80s) outlast football-data.org's one-minute rate limit.
+    """
+    retry = Retry(total=4, backoff_factor=10, status_forcelist=[429, 500, 502, 503, 504])
+    with requests.Session() as session:
+        session.mount("https://", HTTPAdapter(max_retries=retry))
+        response = session.get(url, timeout=30, **kwargs)
+    response.raise_for_status()
+    return response
+
+
 def download_season(code):
     """Return the path of the cached season CSV, downloading it if needed.
 
@@ -71,8 +86,7 @@ def download_season(code):
     if path.exists() and code != CURRENT_SEASON:
         return path
     try:
-        response = requests.get(RESULTS_URL.format(code=code), timeout=30)
-        response.raise_for_status()
+        response = http_get(RESULTS_URL.format(code=code))
     except requests.RequestException as error:
         if not path.exists():
             raise
@@ -191,8 +205,7 @@ def load_fixtures():
         return _manual_fixtures("FOOTBALL_DATA_API_KEY is not set")
     try:
         # One call returns the whole season (free tier allows 10 calls/min).
-        response = requests.get(FIXTURES_URL, headers={"X-Auth-Token": token}, timeout=30)
-        response.raise_for_status()
+        response = http_get(FIXTURES_URL, headers={"X-Auth-Token": token})
         matches = response.json()["matches"]
     except (requests.RequestException, ValueError, KeyError) as error:
         # Only the error type is printed: the token must never reach the output.

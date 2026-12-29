@@ -21,7 +21,6 @@ import os
 
 import numpy as np
 import pandas as pd
-import requests
 
 from pipeline import ingest, model, simulate, validate
 from pipeline.run import FORECASTS_DIR, UTC_FORMAT, git
@@ -36,8 +35,7 @@ def match_ids():
     token = os.environ.get("FOOTBALL_DATA_API_KEY")
     if not token:
         raise SystemExit("STOP: FOOTBALL_DATA_API_KEY is not set; matchdays come from football-data.org.")
-    response = requests.get(ingest.FIXTURES_URL, headers={"X-Auth-Token": token}, timeout=30)
-    response.raise_for_status()
+    response = ingest.http_get(ingest.FIXTURES_URL, headers={"X-Auth-Token": token})
     matches = response.json()["matches"]
     home = ingest.canonical_names(pd.Series([m["homeTeam"]["name"] for m in matches]), "fd_org_name")
     away = ingest.canonical_names(pd.Series([m["awayTeam"]["name"] for m in matches]), "fd_org_name")

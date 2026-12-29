@@ -211,7 +211,7 @@ def test_postponed_fixture_is_kept_with_no_kickoff(monkeypatch):
             return {"matches": matches}
 
     monkeypatch.setenv("FOOTBALL_DATA_API_KEY", "test")
-    monkeypatch.setattr(ingest.requests, "get", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(ingest, "http_get", lambda *args, **kwargs: Response())
     fixtures = ingest.load_fixtures()
 
     # Still counted as a match to play, so every team keeps its 38.
@@ -227,3 +227,30 @@ def test_missing_token_stops_in_ci_instead_of_using_the_manual_file(monkeypatch)
     monkeypatch.setenv("CI", "true")
     with pytest.raises(SystemExit, match="FOOTBALL_DATA_API_KEY is not set"):
         ingest.load_fixtures()
+
+
+def test_http_get_retries_a_failed_call(monkeypatch):
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    statuses = [429, 503, 200]
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(statuses.pop(0))
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    # The helper retries https only; point the plain-http test server at the same adapter.
+    monkeypatch.setattr(ingest.requests.Session, "mount", lambda self, prefix, adapter: self.adapters.update({"http://": adapter}))
+    monkeypatch.setattr(ingest.Retry, "sleep", lambda self, response=None: None)
+    try:
+        assert ingest.http_get(f"http://127.0.0.1:{server.server_port}/").status_code == 200
+        assert statuses == []
+    finally:
+        server.shutdown()

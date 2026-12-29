@@ -79,8 +79,7 @@ def api_results():
     if not token:
         return {}
     try:
-        response = requests.get(ingest.FIXTURES_URL, headers={"X-Auth-Token": token}, timeout=30)
-        response.raise_for_status()
+        response = ingest.http_get(ingest.FIXTURES_URL, headers={"X-Auth-Token": token})
         matches = response.json()["matches"]
     except (requests.RequestException, ValueError, KeyError) as error:
         print(f"Could not fetch API results ({type(error).__name__}); showing football-data.co.uk results only.")
