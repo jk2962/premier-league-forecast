@@ -30,7 +30,7 @@ Mean RPS per round, updated automatically after each round.
 <!-- scoreboard:start -->
 | Round | Fulltime | Market | Naive |
 |---|---:|---:|---:|
-| **All 160 matches** | 0.203 | 0.206 | 0.224 |
+| **All 170 matches** | 0.204 | 0.206 | 0.225 |
 | 1 | 0.243 | 0.225 | 0.230 |
 | 2 | 0.154 | 0.188 | 0.236 |
 | 3 | 0.136 | 0.151 | 0.196 |
@@ -47,6 +47,7 @@ Mean RPS per round, updated automatically after each round.
 | 14 | 0.205 | 0.241 | 0.202 |
 | 15 | 0.159 | 0.203 | 0.226 |
 | 16 | 0.177 | 0.176 | 0.223 |
+| 17 | 0.216 | 0.200 | 0.236 |
 <!-- scoreboard:end -->
 
 Live locking began with round 6: from there on, match forecasts are committed before kickoff. Rounds 1-5, and the season tables for rounds 12-14, were filled in later using only the matches played before each round (`retro-*` files).

@@ -151,5 +151,14 @@
     "matchesLockedAt": "2026-12-24T17:48:04Z",
     "tableRetrospective": false,
     "tableLockedAt": "2026-12-24T17:48:10Z"
+  },
+  {
+    "season": "2026-27",
+    "matchweek": 18,
+    "status": "upcoming",
+    "retrospective": false,
+    "matchesLockedAt": "2026-12-29T00:38:10Z",
+    "tableRetrospective": false,
+    "tableLockedAt": "2026-12-29T00:38:17Z"
   }
 ]
