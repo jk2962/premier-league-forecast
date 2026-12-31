@@ -1,0 +1,262 @@
+[
+  {
+    "id": "560724",
+    "kickoff": "2027-01-01T20:00:00Z",
+    "home": "LEE",
+    "away": "EVE",
+    "prediction": {
+      "homeWin": 0.4431192987768928,
+      "draw": 0.2800039224819688,
+      "awayWin": 0.2768767787411385,
+      "expectedGoals": {
+        "home": 1.3081545390325697,
+        "away": 0.9711818738118312
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 0,
+        "probability": 0.133892389586
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560730",
+    "kickoff": "2027-01-02T12:30:00Z",
+    "home": "BHA",
+    "away": "MUN",
+    "prediction": {
+      "homeWin": 0.5400066669893724,
+      "draw": 0.22029819856451408,
+      "awayWin": 0.2396951344461135,
+      "expectedGoals": {
+        "home": 1.9423172109913596,
+        "away": 1.2287941749221925
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.1001396145
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560723",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "home": "BRE",
+    "away": "CRY",
+    "prediction": {
+      "homeWin": 0.5689832271244912,
+      "draw": 0.22285767381316476,
+      "awayWin": 0.20815909906234434,
+      "expectedGoals": {
+        "home": 1.890606720359338,
+        "away": 1.054332594472476
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.104860056902
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560725",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "home": "ARS",
+    "away": "IPS",
+    "prediction": {
+      "homeWin": 0.8820076707776521,
+      "draw": 0.08476641794137897,
+      "awayWin": 0.03322591128096909,
+      "expectedGoals": {
+        "home": 3.2097947303117214,
+        "away": 0.5265948849579322
+      },
+      "likelyScore": {
+        "home": 3,
+        "away": 0,
+        "probability": 0.13146451587
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560726",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "home": "SUN",
+    "away": "HUL",
+    "prediction": {
+      "homeWin": 0.34979383632676897,
+      "draw": 0.30173876490520796,
+      "awayWin": 0.348467398768023,
+      "expectedGoals": {
+        "home": 1.0387366764891715,
+        "away": 1.0361654772396687
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.135149997352
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560727",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "home": "LIV",
+    "away": "COV",
+    "prediction": {
+      "homeWin": 0.7908513603242137,
+      "draw": 0.12747688099275253,
+      "awayWin": 0.0816717586830338,
+      "expectedGoals": {
+        "home": 2.9447757012808125,
+        "away": 0.8797263873222496
+      },
+      "likelyScore": {
+        "home": 2,
+        "away": 0,
+        "probability": 0.094672326046
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560729",
+    "kickoff": "2027-01-02T15:00:00Z",
+    "home": "NFO",
+    "away": "FUL",
+    "prediction": {
+      "homeWin": 0.4628870973351463,
+      "draw": 0.2611458515949745,
+      "awayWin": 0.2759670510698791,
+      "expectedGoals": {
+        "home": 1.4691759129682356,
+        "away": 1.0715447977044101
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.124069019995
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560722",
+    "kickoff": "2027-01-02T17:30:00Z",
+    "home": "BOU",
+    "away": "AVL",
+    "prediction": {
+      "homeWin": 0.3974622765231162,
+      "draw": 0.249439522823139,
+      "awayWin": 0.35309820065374475,
+      "expectedGoals": {
+        "home": 1.478975844245149,
+        "away": 1.3802086103413362
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.11699790842
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560728",
+    "kickoff": "2027-01-03T14:00:00Z",
+    "home": "CHE",
+    "away": "NEW",
+    "prediction": {
+      "homeWin": 0.46213225570543426,
+      "draw": 0.23204801518476506,
+      "awayWin": 0.3058197291098008,
+      "expectedGoals": {
+        "home": 1.7605221372685191,
+        "away": 1.3951213009829648
+      },
+      "likelyScore": {
+        "home": 1,
+        "away": 1,
+        "probability": 0.104658895792
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  },
+  {
+    "id": "560731",
+    "kickoff": "2027-01-03T16:30:00Z",
+    "home": "MCI",
+    "away": "TOT",
+    "prediction": {
+      "homeWin": 0.7007888347942157,
+      "draw": 0.17962130481723781,
+      "awayWin": 0.11958986038854624,
+      "expectedGoals": {
+        "home": 2.2563411899367387,
+        "away": 0.8116875546864365
+      },
+      "likelyScore": {
+        "home": 2,
+        "away": 0,
+        "probability": 0.118402911683
+      },
+      "analysis": null,
+      "lockedAt": "2026-12-31T14:57:10Z",
+      "lockReason": null
+    },
+    "result": null,
+    "market": null,
+    "scores": null
+  }
+]
